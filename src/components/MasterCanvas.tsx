@@ -11,6 +11,7 @@ import {
 } from "@xyflow/react";
 import type { Node } from "@xyflow/react";
 import NoteCard from "./cards/NoteCard";
+import SketchCard from "./cards/SketchCard";
 
 const ZoomDisplay: React.FC = () => {
   const { zoom } = useViewport();
@@ -44,15 +45,23 @@ const FitViewButton: React.FC = () => {
 // Define node types for custom nodes
 const nodeTypes = {
   "note-card": NoteCard,
+  "sketch-card": SketchCard,
 };
 
-// Test data with one note card
+// Test data with note card and sketch card
 const initialNodes: Node[] = [
   {
     id: "1",
     type: "note-card",
     position: { x: 100, y: 100 },
     data: {},
+  },
+  {
+    id: "2",
+    type: "sketch-card",
+    position: { x: 600, y: 100 },
+    data: {},
+    style: { width: 350, height: 350 },
   },
 ];
 
