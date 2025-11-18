@@ -9,6 +9,8 @@ import {
   useReactFlow,
   BackgroundVariant,
 } from "@xyflow/react";
+import type { Node } from "@xyflow/react";
+import NoteCard from "./cards/NoteCard";
 
 const ZoomDisplay: React.FC = () => {
   const { zoom } = useViewport();
@@ -24,7 +26,7 @@ const FitViewButton: React.FC = () => {
   const reactFlowInstance = useReactFlow();
 
   const handleFitView = () => {
-    reactFlowInstance.fitView({ padding: 0.1 });
+    reactFlowInstance.fitView({ padding: 0.1, maxZoom: 1.0 });
   };
 
   return (
@@ -39,8 +41,23 @@ const FitViewButton: React.FC = () => {
   );
 };
 
+// Define node types for custom nodes
+const nodeTypes = {
+  "note-card": NoteCard,
+};
+
+// Test data with one note card
+const initialNodes: Node[] = [
+  {
+    id: "1",
+    type: "note-card",
+    position: { x: 100, y: 100 },
+    data: {},
+  },
+];
+
 const MasterCanvas: React.FC = () => {
-  const [nodes, , onNodesChange] = useNodesState([]);
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, , onEdgesChange] = useEdgesState([]);
   const [isLocked, setIsLocked] = React.useState(false);
 
@@ -97,6 +114,7 @@ const MasterCanvas: React.FC = () => {
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
+        nodeTypes={nodeTypes}
         minZoom={0.2}
         maxZoom={2.0}
         panOnDrag={isLocked ? [] : [2]}
