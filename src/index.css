@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+@theme {
+  --font-display: "Satoshi", "sans-serif";
+  --color-brand-primary: #ff5722;
+}
+*/
+
+/* Ensure no scrollbars and infinite panning */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.react-flow {
+  overflow: hidden;
+}
+
+.react-flow__pane {
+  cursor: default;
+}
+
+.react-flow__pane.panning {
+  cursor: grabbing;
+}
+
+.zoom-display {
+  /* ensure zoom text fits inside the control box */
+  cursor: default;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* stack controls vertically and control ordering */
+.react-flow__controls {
+  display: flex;
+  flex-direction: column;
+}
+
+/* zoom percentage button at the top of the stack */
+.react-flow__controls .zoom-display {
+  order: 0;
+}
+
+/* zoom in button just under the percentage */
+.react-flow__controls-zoom-in {
+  order: 1;
+}
+
+/* zoom out button under zoom in */
+.react-flow__controls-zoom-out {
+  order: 2;
+}
+
+/* existing square button (fitview/fullscreen) under zoom out */
+.react-flow__controls-fitview {
+  order: 3;
+}
+
+/* fit view button under fullscreen */
+.fit-view-button {
+  order: 4;
+}
